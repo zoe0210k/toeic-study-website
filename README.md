@@ -10,6 +10,10 @@ A web app for TOEIC preparation with spaced-repetition vocabulary review, timed 
 - **Timed practice:** Calculates remaining time from an absolute deadline and validates answers against the available choices.
 - **Study progress:** Merges review records from different devices.
 
+## AI-assisted development
+
+I use OpenAI Codex to break features into implementation steps, debug issues, and write regression tests. I review the resulting changes and verify the behavior before release. For the vocabulary review flow, I checked that existing review history was preserved and that review records from different devices could still be merged.
+
 ## Code walkthrough
 
 | File | What to look for |
