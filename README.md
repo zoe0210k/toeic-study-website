@@ -1,13 +1,22 @@
 # TOEIC Study
 
-A web app for TOEIC preparation with vocabulary review, listening practice, timed mock exams, and study progress sync.
+A web app for TOEIC preparation with spaced-repetition vocabulary review, timed mock exams, and cross-device study progress.
 
-[Open the vocabulary demo](https://toeic750-8x6.pages.dev/#vocab). Visitors can start a vocabulary session without signing in.
+[Open the vocabulary demo](https://toeic750-8x6.pages.dev/#vocab). Start a vocabulary session without signing in.
 
-## Selected code
+## What I built
 
-- Vocabulary review uses spaced repetition, tracks hints in scoring, and offers retries for missed words.
-- Exam utilities group questions, validate answers, and calculate time remaining from an absolute deadline.
-- Progress utilities merge study records across devices.
+- **Vocabulary review:** Hint-aware scoring and retries for missed words, while preserving earlier review history.
+- **Timed practice:** Calculates remaining time from an absolute deadline and validates answers against the available choices.
+- **Study progress:** Merges review records from different devices.
 
-This portfolio snapshot contains selected JavaScript modules from the deployed app. Some modules depend on the full application. The private question bank, study materials, account data, and hosting configuration are outside this repository.
+## Code walkthrough
+
+| File | What to look for |
+| --- | --- |
+| [`vocabulary.js`](src/vocabulary.js) | Review sessions, hint handling, and retries |
+| [`exam-core.js`](src/exam-core.js) | Question grouping, answer validation, and timing |
+| [`training-core.js`](src/training-core.js) | Practice selection and review groups |
+| [`sync-core.js`](src/sync-core.js) | Cross-device progress merging |
+
+This portfolio snapshot contains selected JavaScript modules. Some modules depend on the full application. The private question bank, study materials, account data, and hosting configuration are outside this repository.
