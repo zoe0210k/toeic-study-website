@@ -1,29 +1,63 @@
 # TOEIC Study
 
-TOEIC Study is a web app for TOEIC preparation. It brings together spaced-repetition vocabulary review, targeted question practice, and timed mock exams, with study progress that can be synced across devices.
+**English** · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
-**[Open the TOEIC Study website](https://toeic750-8x6.pages.dev/)** · [Try vocabulary practice without signing in](https://toeic750-8x6.pages.dev/#vocab)
+A web app I built for TOEIC Listening & Reading preparation. It brings together short vocabulary sessions, Part 1–7 drills, timed mock exams, and a study dashboard that helps learners decide what to practice next.
 
-## What you can practice
+**[Open the website](https://toeic750-8x6.pages.dev/)** · [Try vocabulary practice without signing in](https://toeic750-8x6.pages.dev/#vocab)
 
-- **Vocabulary review.** Review words by topic, look up English words or Chinese definitions, and study with example sentences and audio. The review scheduler distinguishes between an independent correct answer and one given after a hint. Missed words return later in the same session, and the session summary reports first-attempt accuracy.
-- **Targeted question practice.** Choose unseen questions or revisit mistakes that are due for review. Questions that share a passage stay together, and progress tracks both question coverage and first-attempt accuracy.
-- **Timed mock exams.** Work through a timed paper with grouped questions and exam materials. The countdown uses a fixed deadline, and submitted results record incorrect and unanswered questions for review.
-- **Cross-device progress.** The app merges changes to study records, including practice attempts, vocabulary cards, notes, and daily task checklists.
+## Desktop tour
 
-## Code walkthrough
+These screenshots show the Chinese interface in a desktop preview of the application. The English, Japanese, and Chinese versions on GitHub describe the project.
 
-| File | What to look for |
+### Study dashboard
+
+Daily tasks, the exam countdown, and question coverage in one view.
+
+![Study dashboard](docs/images/overview.jpg)
+
+### Focused practice
+
+Choose a TOEIC part and a question selection strategy, such as unseen questions or mistakes due for review.
+
+![Focused practice](docs/images/practice.jpg)
+
+### Vocabulary setup
+
+Pick a topic, a round of 5, 10, or 20 words, and a mode: spelling recall, sentence completion, or meaning recognition.
+
+![Vocabulary setup](docs/images/vocabulary.jpg)
+
+### Answer feedback
+
+Review the result and, where available, an example, a Chinese translation, and usage notes.
+
+![Answer feedback](docs/images/feedback.jpg)
+
+## How it works
+
+- **Vocabulary**  
+  FSRS schedules the next review from the learner’s performance. Hinted answers are tracked separately, missed words return later in the session, and retries preserve the first-attempt accuracy metric.
+- **Listening and reading**  
+  Questions sharing a passage stay together. Listening drills can use source audio where available, and coverage and first-attempt accuracy help track progress.
+- **Mock exams**  
+  The timer uses a fixed deadline so remaining time can be recovered after a refresh. The exam validates answers, grades the paper at submission, and records incorrect or unanswered items for review. Source-book mock exams require GitHub sign-in.
+- **Study progress**  
+  Guest vocabulary practice works with local storage. Signed-in progress can sync attempts, vocabulary cards, notes, and daily tasks across devices.
+
+## Selected code
+
+| Module | Responsibility |
 | --- | --- |
-| [`vocabulary.js`](src/vocabulary.js) | Vocabulary sessions, hint-aware scoring, retries, and first-attempt results |
-| [`exam-core.js`](src/exam-core.js) | Question grouping, answer validation, deadline-based timing, and result recording |
-| [`training-core.js`](src/training-core.js) | Practice selection, passage grouping, and review scheduling for missed questions |
-| [`sync-core.js`](src/sync-core.js) | Three-way merging of local and cloud study progress |
+| [`vocabulary.js`](src/vocabulary.js) | Session state, hint-aware scoring, and in-session retries |
+| [`exam-core.js`](src/exam-core.js) | Question grouping, answer validation, timing, and result recording |
+| [`training-core.js`](src/training-core.js) | Practice selection, passage grouping, and mistake review |
+| [`sync-core.js`](src/sync-core.js) | Three-way merge of local and cloud progress using the last synced state |
 
-## AI-assisted development
+## Development and verification
 
-I use OpenAI Codex to break features into implementation steps, debug issues, and write regression tests. I review the resulting changes and verify the behavior before release. For the vocabulary review flow, I checked that existing review history was preserved and that review records from different devices could still be merged.
+I use OpenAI Codex to plan implementation, investigate bugs, and write regression tests. I review changes and verify behavior before release. For vocabulary review, I checked that existing history survived the update and that progress from different devices could still be merged.
 
 ## Repository scope
 
-This portfolio snapshot contains selected JavaScript modules. Some modules depend on the full application. The private question bank, study materials, account data, and hosting configuration are outside this repository.
+This portfolio repository contains selected JavaScript modules, some of which depend on the full application. Private question banks, study materials, account data, and deployment configuration stay outside the repository.
